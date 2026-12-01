@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cut"
+    />
+    <title>Happy Birthday Sonar 🌸</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#f7d6dc" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌸</text></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="fx"></canvas>
+    <div id="hearts" aria-hidden="true"></div>
+
+    <!-- ============ PASSWORD GATE ============ -->
+    <section id="gate">
+      <div class="gate-card">
+        <div class="lock">🔒</div>
+        <h1 class="script">For Sonar</h1>
+        <p class="ar big" dir="rtl">إلى سونار</p>
+        <p class="muted">
+          This little world is only for you<br /><span class="ar" dir="rtl"
+            >هذا العالم الصغير لكِ وحدك</span
+          >
+        </p>
+        <form id="gate-form" autocomplete="off">
+          <input
+            id="gate-input"
+            type="text"
+            inputmode="numeric"
+            placeholder="Password · كلمة السر"
+            aria-label="Password"
+          />
+          <button type="submit" class="btn">Open · افتحي 💗</button>
+        </form>
+        <p id="gate-msg" class="gate-msg" aria-live="polite"></p>
+        <button id="hint-btn" class="link-btn" type="button">
+          Need a hint? · تلميح؟
+        </button>
+        <p id="hint" class="hint" hidden></p>
+      </div>
+    </section>
+
+    <!-- ============ MAIN SITE ============ -->
+    <main id="site" hidden>
+      <nav id="nav">
+        <a href="#home">Home</a>
+        <a href="#story">Our Story</a>
+        <a href="#gallery">Photos</a>
+        <a href="#reasons">23 Reasons</a>
+        <a href="#letter">Letter</a>
+        <a href="#cake">Cake</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#future">Future</a>
+      </nav>
+
+      <!-- HERO -->
+      <section id="home" class="hero">
+        <div class="hero-photo">
+          <img id="hero-img" alt="Hasan and Sonar" />
+        </div>
+        <p class="eyebrow">2 · 12 · 2003 — 2 · 12 · 2026</p>
+        <h1 class="script hero-title">Happy 23rd Birthday,<br />Sonar</h1>
+        <p class="ar hero-ar" dir="rtl">كل عام وأنتِ بخير سونارة قلبي</p>
+        <div class="stats">
+          <div class="stat">
+            <span id="days-together" class="num">0</span
+            ><span class="lbl"
+              >days since our first message<br /><span class="ar" dir="rtl"
+                >يوماً منذ أول رسالة</span
+              ></span
+            >
+          </div>
+          <div class="stat">
+            <span id="days-engaged" class="num">0</span
+            ><span class="lbl"
+              >days engaged<br /><span class="ar" dir="rtl"
+                >يوماً على خطوبتنا</span
+              ></span
+            >
+          </div>
+          <div class="stat">
+            <span id="live-clock" class="num small">—</span
+            ><span class="lbl"
+              >and counting…<br /><span class="ar" dir="rtl"
+                >والعدّ مستمر…</span
+              ></span
+            >
+          </div>
+        </div>
+        <a href="#story" class="scroll-hint">↓</a>
+      </section>
+
+      <!-- TIMELINE -->
+      <section id="story">
+        <h2 class="section-title">
+          <span class="script">Our Story</span
+          ><span class="ar" dir="rtl">قصتنا</span>
+        </h2>
+        <ol id="timeline" class="timeline"></ol>
+      </section>
+
+      <!-- QUOTE -->
+      <section class="quote-band">
+        <p class="ar q1" dir="rtl" id="quote-a"></p>
+        <p class="ar q2" dir="rtl" id="quote-b"></p>
+      </section>
+
+      <!-- GALLERY -->
+      <section id="gallery">
+        <h2 class="section-title">
+          <span class="script">Our Memories</span
+          ><span class="ar" dir="rtl">ذكرياتنا</span>
+        </h2>
+        <div id="grid" class="grid"></div>
+      </section>
+
+      <!-- REASONS -->
+      <section id="reasons">
+        <h2 class="section-title">
+          <span class="script">23 Reasons I Love You</span
+          ><span class="ar" dir="rtl">٢٣ سبباً لأحبك</span>
+        </h2>
+        <p class="center muted">
+          Tap each card · اضغطي على كل بطاقة —
+          <span id="reasons-count">0</span>/23
+        </p>
+        <div id="cards" class="cards"></div>
+      </section>
+
+      <!-- LETTER -->
+      <section id="letter">
+        <h2 class="section-title">
+          <span class="script">A Letter For You</span
+          ><span class="ar" dir="rtl">رسالة لكِ</span>
+        </h2>
+        <button
+          id="envelope"
+          class="envelope"
+          type="button"
+          aria-label="Open the letter"
+        >
+          <span class="env-back"></span>
+          <span class="env-flap"></span>
+          <span class="env-front"></span>
+          <span class="env-seal">💌</span>
+        </button>
+        <p class="center muted" id="env-hint">Tap to open · اضغطي لفتحها</p>
+        <div id="letter-paper" class="paper" hidden>
+          <div class="lang-tabs" role="tablist">
+            <button class="tab active" data-lang="en" type="button">
+              English
+            </button>
+            <button class="tab" data-lang="ar" type="button">العربية</button>
+          </div>
+          <div id="letter-en" class="letter-body"></div>
+          <div id="letter-ar" class="letter-body ar" dir="rtl" hidden></div>
+        </div>
+      </section>
+
+      <!-- CAKE -->
+      <section id="cake">
+        <h2 class="section-title">
+          <span class="script">Make a Wish</span
+          ><span class="ar" dir="rtl">تمنّي أمنية</span>
+        </h2>
+        <p class="center muted">
+          Blow out all 23 candles · اطفئي الشموع الـ٢٣<br />Tap the candles, or
+          blow into the microphone 🎤
+        </p>
+        <div class="cake-wrap">
+          <div id="candles" class="candles"></div>
+          <div class="cake-body">
+            <div class="tier top"><span class="drip"></span></div>
+            <div class="tier bottom"><span class="cake-text">23</span></div>
+            <div class="plate"></div>
+          </div>
+        </div>
+        <div class="center btn-row">
+          <button id="mic-btn" class="btn" type="button">
+            🎤 Blow · انفخي
+          </button>
+          <button id="relight-btn" class="btn ghost" type="button" hidden>
+            Light again · أشعليها من جديد
+          </button>
+        </div>
+        <p id="wish-msg" class="wish" hidden>
+          ✨ Happy Birthday, my love — may all your wishes come true ✨<br /><span
+            class="ar"
+            dir="rtl"
+            >كل عام وأنتِ بخير يا حبيبتي، وكل أمنياتك تتحقق</span
+          >
+        </p>
+      </section>
+
+      <!-- QUIZ -->
+      <section id="quiz">
+        <h2 class="section-title">
+          <span class="script">How Well Do You Know Us?</span
+          ><span class="ar" dir="rtl">قدّيش بتعرفي عنّا؟</span>
+        </h2>
+        <div id="quiz-box" class="quiz-box"></div>
+      </section>
+
+      <!-- FUTURE -->
+      <section id="future">
+        <h2 class="section-title">
+          <span class="script">Our Future</span
+          ><span class="ar" dir="rtl">مستقبلنا</span>
+        </h2>
+        <ul id="future-list" class="future-list"></ul>
+      </section>
+
+      <footer>
+        <p class="script big">With all my love, Hasan</p>
+        <p class="ar" dir="rtl">بكل حبي، حسن 🤍</p>
+      </footer>
+    </main>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox" hidden>
+      <button class="lb-close" type="button" aria-label="Close">✕</button>
+      <button class="lb-prev" type="button" aria-label="Previous">‹</button>
+      <img id="lb-img" alt="" />
+      <button class="lb-next" type="button" aria-label="Next">›</button>
+    </div>
+
+    <button
+      id="music-btn"
+      class="music-btn"
+      type="button"
+      hidden
+      aria-label="Music"
+    >
+      🎵
+    </button>
+    <audio id="song" loop preload="none"></audio>
+
+    <script src="data.js"></script>
+    <script src="photos.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
